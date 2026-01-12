@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark: #01161e;
+  --color-brand-accent: #124559;
+  --color-brand-light: #cbd5e1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased text-brand-light bg-brand-dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply tracking-tight text-white group-hover:text-cyan-400 transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-24 px-4 md:px-8 max-w-7xl mx-auto relative z-10;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/10 hover:-translate-y-1;
+  }
+
+  /* Match Contact section glass style exactly */
+  .glass-card {
+    @apply bg-brand-accent/10 backdrop-blur-md border border-brand-accent/20 hover:border-cyan-500/30 rounded-2xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-cyan-300;
+  }
+
+  /* Reusable background glow pattern */
+  .glow-bg {
+    @apply absolute inset-0 pointer-events-none overflow-hidden;
+  }
+
+  .glow-blob-1 {
+    @apply absolute top-0 right-0 w-[500px] h-[500px] bg-brand-accent/10 rounded-full blur-[120px];
+  }
+
+  .glow-blob-2 {
+    @apply absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-900/10 rounded-full blur-[120px];
+  }
+}
